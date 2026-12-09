@@ -15,5 +15,15 @@ resource "azurerm_cost_management_scheduled_action" "cost_management_scheduled_a
   hour_of_day          = each.value.hour_of_day
   message              = each.value.message
   weeks_of_month       = each.value.weeks_of_month
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
