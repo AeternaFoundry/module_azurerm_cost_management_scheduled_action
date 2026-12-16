@@ -108,7 +108,7 @@ EOT
         contains(["Daily", "Monthly", "Weekly"], v.frequency)
       )
     ])
-    error_message = "must be one of: Daily, Monthly, Weekly"
+    error_message = "must be one of: \"Daily\", \"Monthly\", \"Weekly\""
   }
   validation {
     condition = alltrue([
@@ -116,7 +116,7 @@ EOT
         v.days_of_week == null || (alltrue([for x in v.days_of_week : contains(["Friday", "Monday", "Saturday", "Sunday", "Thursday", "Tuesday", "Wednesday"], x)]))
       )
     ])
-    error_message = "must be one of: Friday, Monday, Saturday, Sunday, Thursday, Tuesday, Wednesday"
+    error_message = "must be one of: \"Friday\", \"Monday\", \"Saturday\", \"Sunday\", \"Thursday\", \"Tuesday\", \"Wednesday\""
   }
   validation {
     condition = alltrue([
@@ -124,7 +124,7 @@ EOT
         v.weeks_of_month == null || (alltrue([for x in v.weeks_of_month : contains(["First", "Fourth", "Last", "Second", "Third"], x)]))
       )
     ])
-    error_message = "must be one of: First, Fourth, Last, Second, Third"
+    error_message = "must be one of: \"First\", \"Fourth\", \"Last\", \"Second\", \"Third\""
   }
   validation {
     condition = alltrue([
